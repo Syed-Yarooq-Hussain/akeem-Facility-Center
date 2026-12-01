@@ -10,6 +10,8 @@ import { content, navPaths } from './content';
 import AdminPanel from './AdminPanel';
 import HomeModern from './HomeModern';
 import BrandLogo from './BrandLogo';
+import { CareersListing, JobDetails } from './Careers.jsx';
+import { PublicContactForm } from './PublicForms.jsx';
 import { modernContent } from './modern-content';
 
 const contactEmail = 'info@williamsfacility.com';
@@ -83,6 +85,7 @@ export default function App() {
       <Route path="/:lang/shop" element={<ShopPage />} />
       <Route path="/:lang/contact" element={<ContactPage />} />
       <Route path="/:lang/careers" element={<CareersPage />} />
+      <Route path="/:lang/careers/:jobId" element={<CareerDetailsPage />} />
       <Route path="/:lang/checkout" element={<CheckoutPage />} />
       {['impressum', 'privacy', 'terms', 'withdrawal'].map(type => <Route key={type} path={`/:lang/${type}`} element={<LegalPage type={type} />} />)}
       <Route path="/" element={<div className="loading"><LoaderCircle /></div>} />
@@ -104,8 +107,8 @@ function Header() {
     <div className="topbar"><div className="container"><span><span className="status-dot"/>{t.top}</span><LocalLink to="contact">{t.topLink}<ArrowUpRight size={13}/></LocalLink></div></div>
     <header className="header"><div className="container header-inner"><Logo />
       <nav className={`desktop-nav ${menu ? 'mobile-open' : ''}`} aria-label={extraContent[lang].navigation}>
-        {[0, 2, 3, 4, 5].map(i => <NavLink end={i === 0} key={i} to={`/${lang}${navPaths[i] ? '/' + navPaths[i] : ''}`}>{t.nav[i]}{i === 2 && <ChevronDown size={12}/>}</NavLink>)}
-        <LocalLink to="about" className="mobile-only">{t.nav[1]}</LocalLink><LocalLink to="careers" className="mobile-only">{t.nav[6]}</LocalLink><LocalLink to="contact" className="mobile-only">{t.nav[7]}</LocalLink>
+        {[0, 2, 3, 4, 5, 6].map(i => <NavLink end={i === 0} key={i} to={`/${lang}${navPaths[i] ? '/' + navPaths[i] : ''}`}>{t.nav[i]}{i === 2 && <ChevronDown size={12}/>}</NavLink>)}
+        <LocalLink to="about" className="mobile-only">{t.nav[1]}</LocalLink><LocalLink to="contact" className="mobile-only">{t.nav[7]}</LocalLink>
       </nav>
       <div className="header-actions"><div className="language-switch"><Globe2 size={14}/><LanguageSelect /></div><button className="cart-button icon-button" onClick={() => setCartOpen(true)} aria-label={`${t.cart} (${count})`}><ShoppingBag size={21}/>{count > 0 && <span className="cart-count">{count}</span>}</button><Button className="header-quote">{t.quote}</Button><button className="icon-button menu-toggle" onClick={() => setMenu(!menu)} aria-label={menu ? t.close : t.menu} aria-expanded={menu}>{menu ? <X/> : <Menu/>}</button></div>
     </div></header>
@@ -135,7 +138,8 @@ function ServicePage({ kind }) {
   return <div className={`service-page service-page-${kind}`}><PageIntro label={t[kind === 'cleaning' ? 'cleaningTag' : kind === 'laundry' ? 'laundryTag' : 'facilityTag']} title={kind === 'cleaning' ? t.cards[0][1] : t.serviceTitles[first]} text={t.serviceIntro[first]} image={`/images/${kind === 'laundry' ? 'laundry' : kind === 'cleaning' ? 'cleaning' : 'office'}.svg`}><Button to={`contact?service=${first}`}>{t.quote}</Button></PageIntro><section className="section"><div className="container service-details">{indexes.map(i => <div key={i} className="service-detail"><div className="service-detail-heading"><span>0{i + 1}</span><h2>{t.serviceTitles[i]}</h2>{i !== first && <p>{t.serviceIntro[i]}</p>}</div><div><h3>{t.included}</h3><ul className="check-list">{t.serviceItems[i].map(item => <li key={item}><Check size={17}/>{item}</li>)}</ul>{i === 2 && <p className="fine-print">{t.specialNote}</p>}<LocalLink className="text-link dark-link" to={`contact?service=${i}`}>{t.quote}<ArrowUpRight size={17}/></LocalLink></div></div>)}<div className="tailored-panel"><Truck size={32}/><div><h3>{t.tailored}</h3><p>{t.tailoredText}</p></div><Button to={`contact?service=${first}`}>{t.quote}</Button></div></div></section><FAQ/><CallToAction/></div>;
 }
 function AboutPage() { const { t } = useSite(); return <><PageIntro label={t.aboutLabel} title={t.aboutPageTitle} text={t.aboutPageText} image="/images/office.svg"/><section className="section"><div className="container"><div className="section-heading"><h2>{t.slogan}</h2><p>{t.aboutText}</p></div><div className="values-cards">{t.values.map(([title, text], i) => { const Icon = [Users, Clock3, ShieldCheck][i]; return <div key={title}><Icon size={31}/><h3>{title}</h3><p>{text}</p></div>; })}</div></div></section><section className="section pale-section"><div className="container"><Eyebrow>{t.servicesEyebrow}</Eyebrow><h2>{t.servicesTitle}</h2><ServiceCards/></div></section><Process/><CallToAction/></>; }
-function CareersPage() { const { t } = useSite(); return <><PageIntro label={t.nav[6]} title={t.careersTitle} text={t.careersText} image="/images/cleaning.svg"><Button to="contact?service=careers">{t.careersButton}</Button><small className="career-note">{t.careersNote}</small></PageIntro><section className="section"><div className="container"><div className="values-cards">{t.values.map(([title, text], i) => <div key={title}><span className="value-index">0{i + 1}</span><h3>{title}</h3><p>{text}</p></div>)}</div></div></section><CallToAction/></>; }
+function CareersPage() { const { t, lang } = useSite(); return <CareersListing {...{ t, lang, PageIntro, LocalLink }}/>; }
+function CareerDetailsPage() { const { t, lang } = useSite(); return <JobDetails {...{ t, lang, PageIntro, LocalLink }}/>; }
 function FAQ() { const { t } = useSite(); return <section className="section faq-section"><div className="container faq-grid"><div><Eyebrow>FAQ</Eyebrow><h2>{t.faqTitle}</h2><Button>{t.quote}</Button></div><div>{t.faqs.map(([q, a]) => <details key={q}><summary>{q}<Plus size={19}/></summary><p>{a}</p></details>)}</div></div></section>; }
 
 function ContactPage() {
@@ -143,6 +147,10 @@ function ContactPage() {
   return <><PageIntro label={t.contactLabel} title={t.contactTitle} text={t.contactText}/><section className="section contact-section"><div className="container contact-grid"><aside><h2>{t.footerContact}</h2><CompanyDetails lang={lang}/><p>{t.slogan}</p><a className="contact-method" href={`mailto:${contactEmail}`}><Mail size={24}/><div><strong>{t.form.email}</strong><span>{contactEmail}</span></div><ArrowUpRight size={20}/></a><a className="contact-method" href={`https://wa.me/${waNumber}`} target="_blank" rel="noreferrer"><WhatsAppIcon size={25}/><div><strong>WhatsApp</strong><span>+{waNumber} {waIsDemo && <small>({extraContent[lang].demo})</small>}</span></div><ArrowUpRight size={20}/></a><div className="contact-method"><Globe2 size={24}/><div><strong>{languages.map(l=>languageNames[l]).join(" · ")}</strong><span>{t.form.reference}</span></div></div>{waIsDemo && <div className="contact-note"><ShieldCheck size={22}/><p>{t.demoContact}</p></div>}</aside><InquiryForm/></div></section><FAQ/></>;
 }
 function InquiryForm({ order = false }) {
+  const { t, lang } = useSite();
+  return order ? <OrderInquiryForm order/> : <PublicContactForm {...{ t, lang, LocalLink }}/>;
+}
+function OrderInquiryForm({ order = true }) {
   const { t, lang, cart, setCart, catalogSource } = useSite();
   const location = useLocation();
   const params = new URLSearchParams(location.search);

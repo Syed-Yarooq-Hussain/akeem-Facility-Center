@@ -50,6 +50,9 @@
   ],
   "cleanUrls": true,
   "trailingSlash": false,
+  "rewrites": [
+    { "source": "/:lang(de|en|tr|pl|ro|sq|es|fr|el|uk|bg|it)/careers/:jobId", "destination": "/index.html" }
+  ],
   "redirects": [
     {
       "source": "/:path*",

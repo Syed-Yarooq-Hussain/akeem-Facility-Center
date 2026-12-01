@@ -8,8 +8,10 @@
     "build": "vite build && node scripts/build-seo.mjs",
     "preview": "vite preview --host 0.0.0.0",
     "admin:setup": "node scripts/create-admin.mjs",
-    "test": "node --test tests/api.test.js tests/admin.test.js tests/languages.test.js",
-    "test:seo": "node --test tests/seo.test.js"
+    "test": "node --test tests/api.test.js tests/admin.test.js tests/languages.test.js tests/public-api.test.js",
+    "test:seo": "node --test tests/seo.test.js",
+    "test:public": "node --test tests/public-api.test.js",
+    "test:public:browser": "node scripts/public-integration-qa.mjs"
   },
   "dependencies": {
     "dotenv": "^16.6.1",

@@ -2,6 +2,8 @@
 
 A photographic, multilingual React website with a MongoDB-backed hygiene catalog, quotation cart and secure product manager. Prepared for Vercel, including Node serverless APIs.
 
+Careers, job applications, and contact forms now connect to the centralized NestJS backend. See [centralized backend setup](docs/centralized-backend.md) for local settings, CORS, CAPTCHA, verification, and deployment steps. Development and production use `https://api.akeem-group.com/api` with slug `williamsfacility` through `VITE_API_URL`. If backend CAPTCHA is enabled, configure its public Turnstile site key before accepting submissions.
+
 ## Start locally
 
 ```powershell

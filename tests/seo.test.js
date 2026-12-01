@@ -40,7 +40,16 @@ test('canonical origin rejects placeholder or non-HTTPS domains',()=>{
 });
 test('Vercel uses static routes and redirects the old host',()=>{
  const config=JSON.parse(fs.readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
- assert.equal(config.cleanUrls,true);assert.equal(config.rewrites,undefined);
+ assert.equal(config.cleanUrls,true);
+ assert.equal(config.rewrites.length,1);
+ const rewrite=config.rewrites[0];
+ assert.equal(rewrite.destination,'/index.html');
+ const pattern=new RegExp('^'+rewrite.source.replace('/:lang(', '/(').replace(':jobId','[^/]+')+'$');
+ for(const lang of languages){
+   assert.ok(pattern.test(`/${lang}/careers/00000000-0000-4000-8000-000000000000`));
+   for(const page of indexablePages)assert.equal(pattern.test(`/${lang}/${page}`),false);
+ }
+ assert.equal(pattern.test('/api/products'),false);
  assert.ok(config.redirects.some(r=>r.source==='/' && r.destination==='/de'));
  assert.ok(config.redirects.some(r=>r.has?.[0]?.value==='akeem-facility-center.vercel.app' && r.destination.startsWith(productionOrigin)));
 });

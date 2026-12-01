@@ -31,3 +31,4 @@
 .header .header-quote,body:has(.service-page-cleaning) .header .header-quote{background:transparent;border:1px solid #fff;color:#fff;box-shadow:none}
 .header .header-quote:hover{background:#fff;color:#102b4e}
 .header :focus-visible{outline-color:#fff}
+.header .desktop-nav.mobile-open{background:#102b4e}
