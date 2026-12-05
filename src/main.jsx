@@ -7,5 +7,7 @@ import './redesign.css';
 import './premium.css';
 import './fresh.css';
 import './video.css';
+import './art-of-clean.css';
+import './bau-layout.css';
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><BrowserRouter><App /></BrowserRouter></React.StrictMode>);

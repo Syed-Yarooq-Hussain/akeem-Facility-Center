@@ -1,20 +1,38 @@
 # Photography
 
+## Unique photo selection and cover slideshow
+
+New unmodified local JPEGs from Pexels (each `clean-ID.jpg` maps to the source ID):
+
+- 7641351: https://www.pexels.com/photo/7641351/ — glass-door cleaning
+- 9462740: https://www.pexels.com/photo/9462740/ — hotel bed preparation
+- 3770238: https://www.pexels.com/photo/3770238/ — towel service
+- 6195278: https://www.pexels.com/photo/6195278/ — cleaning team at work
+- 6196692: https://www.pexels.com/photo/6196692/ — kitchen cleaning
+- 6466489: https://www.pexels.com/photo/6466489/ — bed linen service
+- 7641230: https://www.pexels.com/photo/7641230/ — glass care detail
+- 3770291: https://www.pexels.com/photo/3770291/ — linen preparation
+
+License: https://www.pexels.com/license/. Illustrative stock, not company employees or client references. Cover uses six distinct photos; homepage sections do not reuse cover photos or each other's photos.
+
+## Bau palette revision
+
+Locally bundled, unmodified Pexels photographs: `surface-cleaning.jpg` (4239037), `window-cleaning.jpg` (4239091), and `cleaning-team.jpg` (6195129). Source pages and license are recorded below. These are illustrative stock photographs, not Williams staff or customer projects. The homepage's generated before/after comparison has been replaced with real glass-cleaning photography.
+
 ## Premium layout additions
 
 - Living room cleaning (`hero-interior.svg`): https://www.pexels.com/photo/woman-cleaning-living-room-with-mop-36730122/
 - Precision cleaning (`precision.svg`): https://www.pexels.com/photo/4239125/
-- Medical reception (`medical.svg`): https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d
 
-Original photographs are embedded unchanged. The Zarla medical cleaning and Squarespace cleaning services demos informed the layout direction; no company claims or customer reviews were copied. Client-supplied vector logo is preserved at `images/logo.svg`; `brand/williams-logo.svg` trims its empty display margins.
+Original photographs are embedded unchanged. The Zarla medical cleaning and Squarespace cleaning services demos informed the layout direction; no company claims or customer reviews were copied. Client-supplied vector logo is preserved at `favicon.svg`; `brand/williams-logo.svg` trims its empty display margins.
 
 ## Added for the editorial redesign
 
 Pexels stock photographs, bundled locally as unchanged JPEGs inside SVG containers. License: https://www.pexels.com/license/
 
-- Surface cleaning (`team.svg`): https://www.pexels.com/photo/4239037/
+- Surface cleaning (`surface-cleaning.jpg`): https://www.pexels.com/photo/4239037/
 - Window detail (`detail.svg`): https://www.pexels.com/photo/4239091/
-- Cleaning crew (`crew.svg`): https://www.pexels.com/photo/6195129/
+- Cleaning crew (`cleaning-team.jpg`): https://www.pexels.com/photo/6195129/
 - Towels (`linen.svg`): https://www.pexels.com/photo/4210378/
 - Hotel (`hotel.svg`): https://www.pexels.com/photo/271624/
 - Cleaning equipment in use (`products.svg`): https://www.pexels.com/photo/4239145/

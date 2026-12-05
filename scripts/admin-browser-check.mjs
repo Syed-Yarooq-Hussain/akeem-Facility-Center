@@ -20,8 +20,7 @@ try{
   await page.getByRole('button',{name:'Add product',exact:true}).first().click();
   const editor=page.locator('.admin-editor');await editor.getByLabel('Product name (DE)',{exact:true}).fill('QA Reinigungsmittel');await editor.getByLabel('Unit / pack size (DE)',{exact:true}).fill('5 Liter');await editor.getByLabel('Description (DE)',{exact:true}).fill('Ein Testprodukt für die Browserprüfung.');
   await editor.getByLabel('Price in EUR, including VAT',{exact:true}).fill('17.95');
-  const fixture=await readFile('public/images/team.svg','utf8');
-  const photo=Buffer.from(fixture.split('base64,')[1].split('"')[0],'base64');
+  const photo=await readFile('public/images/surface-cleaning.jpg');
   await editor.locator('input[type=file]').setInputFiles({name:'test-photo.jpg',mimeType:'image/jpeg',buffer:photo});await page.waitForFunction(()=>document.querySelector('.admin-editor input[type=text]')?.value.startsWith('/api/media'));
   await editor.getByRole('button',{name:'EN',exact:true}).click();await editor.getByLabel('Product name (EN)',{exact:true}).fill('QA Professional Cleaner');await editor.getByLabel('Unit / pack size (EN)',{exact:true}).fill('5 litres');
   await editor.getByRole('button',{name:'Save product',exact:true}).click();await page.locator('.admin-success').waitFor();

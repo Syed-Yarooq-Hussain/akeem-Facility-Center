@@ -19,7 +19,7 @@ export function pageSeo(pathname) {
   const alternatives=indexable?[...languages.map(l=>({lang:l,url:`${origin}/${l}${page?'/'+page:''}`})),{lang:'x-default',url:`${origin}/de${page?'/'+page:''}`}]:[];
   const business={
     '@type':'LocalBusiness','@id':`${origin}/#business`,name:'Williams Facility Services GmbH',url:origin+'/de',
-    email:'info@williamsfacility.com',logo:origin+'/brand/williams-logo.svg',image:origin+'/images/cleaning-transformation.png',
+    email:'info@williamsfacility.com',logo:origin+'/brand/williams-logo.svg',image:origin+'/images/clean-7641351.jpg',
     address:{'@type':'PostalAddress',streetAddress:'Borselstraße 20',postalCode:'22765',addressLocality:'Hamburg',addressCountry:'DE'},
     contactPoint:{'@type':'ContactPoint',email:'info@williamsfacility.com',contactType:'customer service',availableLanguage:languages},
   };
@@ -27,7 +27,7 @@ export function pageSeo(pathname) {
     {'@type':'WebPage','@id':`${origin}${path}#webpage`,url:origin+path,name:title,description,inLanguage:lang,isPartOf:{'@id':origin+'/#website'},about:{'@id':business['@id']}}];
   if(page)graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:t.nav[0],item:origin+'/'+lang},{'@type':'ListItem',position:2,name,item:origin+path}]});
   if(['cleaning','laundry','facility'].includes(page))graph.push({'@type':'Service',name,description,url:origin+path,provider:{'@id':business['@id']}});
-  return {lang,title,description,canonical,alternatives,indexable,locale:locales[lang].replace('-','_'),image:origin+'/images/cleaning-transformation.png',schema:indexable?{'@context':'https://schema.org','@graph':graph}:null};
+  return {lang,title,description,canonical,alternatives,indexable,locale:locales[lang].replace('-','_'),image:origin+'/images/clean-7641351.jpg',schema:indexable?{'@context':'https://schema.org','@graph':graph}:null};
 }
 
 export function applySeo(pathname) {

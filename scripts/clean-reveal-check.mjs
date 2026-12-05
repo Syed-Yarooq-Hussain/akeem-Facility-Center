@@ -35,7 +35,7 @@ try {
       await page.locator('.faq-grid summary').first().click();
       assert.equal(await page.locator('.faq-grid details').first().getAttribute('open'), '');
       await page.locator('.faq-grid summary').first().click();
-      assert.equal(await page.locator('.header-quote').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(135, 69, 34)');
+      assert.equal(await page.locator('.header-quote').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(16, 40, 68)');
       if (lang === 'en') {
         await page.evaluate(async () => {
           await Promise.all([...document.images].map(img => { img.loading = 'eager'; return img.decode().catch(() => {}); }));

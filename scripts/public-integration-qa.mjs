@@ -85,7 +85,7 @@ try {
     if(width<600){
       await page.locator('.menu-toggle').click();
       assert.ok(await page.locator('.desktop-nav.mobile-open a[href="/de/careers"]').isVisible());
-      assert.equal(await page.locator('.desktop-nav.mobile-open').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(16, 43, 78)');
+      assert.equal(await page.locator('.desktop-nav.mobile-open').evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(255, 255, 255)');
       await page.locator('.menu-toggle').click();
     }
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`jobs overflow ${width}`);
