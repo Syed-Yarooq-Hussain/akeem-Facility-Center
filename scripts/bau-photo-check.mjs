@@ -12,7 +12,7 @@ try {
    await page.locator('.bau-home').waitFor();
    await page.evaluate(()=>document.fonts.ready);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`overflow ${width} ${lang}`);
-   assert.equal(await page.locator('.premium-services').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(16, 40, 68)');
+   assert.equal(await page.locator('.premium-services').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(43, 50, 52)');
    await page.locator('img').evaluateAll(imgs=>imgs.forEach(i=>i.loading='eager'));
    await page.waitForFunction(()=>[...document.images].every(i=>i.complete));
    assert.ok(await page.locator('img').evaluateAll(imgs=>imgs.every(i=>i.naturalWidth>0)));
@@ -22,5 +22,5 @@ try {
   await page.screenshot({path:`test-results/bau-photos-${width}.png`,fullPage:true});
  }
  assert.deepEqual(errors,[]);
- console.log('Passed: 12 responsive/localized layouts; blue palette; all photos loaded; FAQ; no JS exceptions.');
+ console.log('Passed: 12 responsive/localized layouts; charcoal palette; all photos loaded; FAQ; no JS exceptions.');
 } finally { await browser.close(); }

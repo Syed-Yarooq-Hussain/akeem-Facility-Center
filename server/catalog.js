@@ -6,11 +6,11 @@ export function publicProduct(p) {
 }
 export async function loadCatalog(db) {
   if (!db) {
-    if (!process.env.MONGODB_URI || process.env.MONGODB_URI.includes('USERNAME:PASSWORD')) return { source: 'demo', products: samples.map(p => ({ ...p, sample: true })) };
+    if (!process.env.MONGODB_URI || process.env.MONGODB_URI.includes('USERNAME:PASSWORD')) return { source: 'demo', products: samples.map(p => ({ ...p, sample: p.category !== 1 })) };
     db = await getDatabase();
   }
   const settings = await db.collection('catalog_settings').findOne({ _id: 'catalog' });
-  if (!settings?.live) return { source: 'demo', products: samples.map(p => ({ ...p, sample: true })) };
+  if (!settings?.live) return { source: 'demo', products: samples.map(p => ({ ...p, sample: p.category !== 1 })) };
   const products = await db.collection('products').find({ active: true, deleted: { $ne: true } }).sort({ createdAt: -1 }).limit(500).toArray();
   return { source: 'live', products: products.map(publicProduct) };
 }
