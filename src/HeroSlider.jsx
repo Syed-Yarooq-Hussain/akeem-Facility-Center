@@ -7,7 +7,6 @@ const photos = [
   ['clean-3770238.jpg', '50% 40%'],
   ['hero-interior.svg', '60% 50%'],
   ['precision.svg', '50% 50%'],
-  ['cleaning.svg', '50% 50%'],
 ];
 const copy = {
   de: ['Reinigungsbilder', 'Vorheriges Bild', 'Nächstes Bild', 'Diashow pausieren', 'Diashow abspielen'],

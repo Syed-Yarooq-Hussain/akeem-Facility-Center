@@ -1,5 +1,17 @@
 # Photography
 
+## Current candid cleaning photograph
+
+professional-vacuum-cleaning.jpg: original, unmodified photograph by cottonbro studio showing carpet vacuuming. Source: https://www.pexels.com/photo/person-using-a-yellow-and-black-vacuum-cleaner-4107278/; license: https://www.pexels.com/license/. Used for the cleaning service intro and card. No AI editing applied.
+
+## Previous photograph (unused)
+
+`professional-glass-cleaning.jpg`: original, unmodified photograph of a cleaner in a blue shirt using a squeegee. Source: https://www.pexels.com/photo/man-in-blue-crew-neck-shirt-634007/; license: https://www.pexels.com/license/. This replaces the AI wardrobe edit in the live page components. The edited navy-uniform image below is retired and retained only as an unused revision.
+
+## Client wardrobe revision
+
+`cleaning-navy-uniform.png` is an AI-edited derivative of Pexels photo 6195278, replacing both cleaners' orange overalls with navy polo shirts and trousers at the client's request. It is illustrative stock imagery, not Williams staff or a client project. Original: https://www.pexels.com/photo/6195278/; license: https://www.pexels.com/license/. The original is retained as the editing source.
+
 ## Unique photo selection and cover slideshow
 
 New unmodified local JPEGs from Pexels (each `clean-ID.jpg` maps to the source ID):

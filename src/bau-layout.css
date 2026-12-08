@@ -157,22 +157,36 @@ body:has(.header) .footer h3 { color:#c6a575; }
  .premium-about-main { height: 410px; }
 }
 
-/* A dedicated photo area keeps every mobile slide fully visible. */
-@media(max-width:700px) {
- .premium-hero.modern-hero { display:flex; flex-direction:column; height:auto; min-height:0; max-height:none; }
- .premium-hero .hero-slider { position:relative; inset:auto; width:100%; flex:none; background:#2c3435; }
- .premium-hero .bau-hero-photo { position:relative; inset:auto; width:100%; aspect-ratio:4 / 3; }
- .premium-hero .bau-hero-photo .hero-slide { object-fit:contain; object-position:center !important; }
- .premium-hero .hero-slider-controls { position:relative; right:auto; bottom:auto; width:max-content; margin:12px auto; }
- .premium-hero.modern-hero .premium-hero-shade { display:none; }
- .premium-hero .premium-hero-inner { min-height:0; padding:32px 0 36px; }
- .premium-hero .premium-hero-content { width:100%; max-width:100%; }
- .premium-hero .premium-hero-bottom { width:100%; }
- .premium-hero .bau-hero-outline { display:none; }
- .premium-hero .bau-hero-index { position:relative; width:100%; flex-wrap:wrap; justify-content:space-between; padding:18px 20px; gap:12px; }
-}
-
 /* Retain the requested larger WhatsApp control. */
+body:has(.header) .page-intro .eyebrow { color:#856539; }
+body:has(.header) .page-intro .eyebrow > span { background:#c6a575; }
+body:has(.header) .page-intro { background:#f4f2ed; }
+body:has(.header) .topbar { background:#171b1d; }
+body:has(.header) .header { background:#2b3234; }
+body:has(.header) .cta-section { background:#f4f2ed; color:#202527; padding-block:64px; }
+body:has(.header) .cta-section :is(h2,.eyebrow) { color:#202527; }
+body:has(.header) .cta-section p { color:#626b65 !important; margin-top:18px; }
+body:has(.header) .cta-section > .container { gap:28px; }
+body:has(.header) .cta-section .cta-decoration { display:none; }
+@media(max-width:700px) {
+ .premium-hero.modern-hero { display:flex; flex-direction:column; min-height:0; height:auto; max-height:none; padding-bottom:0; }
+ .premium-hero .hero-slider { position:absolute; inset:0; width:100%; background:#171b1d; }
+ .premium-hero .bau-hero-photo { position:absolute; inset:0 0 110px; width:100%; }
+ .premium-hero .bau-hero-photo .hero-slide { object-fit:contain; }
+ .premium-hero.modern-hero .premium-hero-shade { display:block; background:linear-gradient(90deg,#171b1dcc,#171b1d55),linear-gradient(0deg,#171b1d,transparent 65%); }
+ .premium-hero .premium-hero-inner { min-height:520px; padding-top:32px; padding-bottom:140px; }
+ .premium-hero .premium-hero-content { margin-top:12px; padding:0; }
+ .premium-hero h1,.premium-hero h1 em { font-size:clamp(26px,6.5vw,36px); line-height:1.15; }
+ body:has(.header) .premium-hero-content > p { margin-top:12px; font-size:12px; line-height:1.6; }
+ .premium-hero .premium-hero-actions { margin-top:18px; }
+ .premium-hero .premium-hero-bottom { margin-top:18px; padding-top:0; }
+ .premium-hero .hero-slider-controls { left:20px; right:auto; bottom:64px; transform:none; }
+ .premium-hero .bau-hero-index { position:absolute; width:100%; flex-wrap:wrap; }
+ .premium-hero .bau-hero-outline { display:none; }
+ body:has(.header) .cta-section { padding-block:48px; }
+ body:has(.header) .cta-section > .container { display:flex; flex-direction:column; align-items:flex-start; gap:24px; }
+ body:has(.header) .cta-section .button { margin:0; }
+}
 body:has(.header) .whatsapp-float { width:64px; height:64px; min-width:64px; min-height:64px; }
 body:has(.header) .whatsapp-float svg { width:34px; height:34px; }
 @media(max-width:600px) { body:has(.header) .whatsapp-float { width:60px; height:60px; min-width:60px; min-height:60px; } }

@@ -13,7 +13,7 @@ try {
    const wa=await page.locator('.whatsapp-float').evaluate(e=>({width:e.getBoundingClientRect().width,bg:getComputedStyle(e).backgroundColor}));
    assert.ok(wa.width>=60);assert.equal(wa.bg,'rgb(16, 40, 68)');
    if(route==='/cleaning') {
-    assert.ok((await page.locator('.intro-image').getAttribute('src')).endsWith('clean-6195278.jpg'));
+    assert.ok((await page.locator('.intro-image').getAttribute('src')).endsWith('professional-vacuum-cleaning.jpg'));
     assert.equal(await page.locator('.tailored-panel').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(234, 241, 248)');
     await page.locator('img').evaluateAll(imgs=>imgs.forEach(i=>i.loading='eager'));
     await page.waitForFunction(()=>[...document.images].every(i=>i.complete));
